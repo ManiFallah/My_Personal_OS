@@ -18,7 +18,7 @@
   "dependencies": {
     "@inquirer/prompts": "^7.2.1",
     "@personal-os/shared": "workspace:*",
-    "@prisma/client": "^6.1.0",
+    "@prisma/client": "^7.10.1",
     "connect-pg-simple": "^10.0.0",
     "dotenv": "^16.4.7",
     "express": "^5.1.0",
