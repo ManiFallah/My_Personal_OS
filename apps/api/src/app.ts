@@ -1,5 +1,5 @@
-import express, { type Express } from 'express';
-import helmet from 'helmet';
+import express, { RequestHandler, type Express } from 'express';
+import { createRequire } from 'node:module';
 import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
 import { Pool } from 'pg';
@@ -8,6 +8,8 @@ import { errorHandler, HttpError } from './middleware/error-handler.js';
 import { requestLogger } from './middleware/request-logger.js';
 import { protectMutation } from './middleware/auth.js';
 import { apiRouter } from './routes/index.js';
+const require = createRequire(import.meta.url);
+const helmet = require('helmet') as () => RequestHandler;
 const PgStore = connectPgSimple(session);
 export const sessionPool = new Pool({ connectionString: env.DATABASE_URL });
 export const sessionStore = new PgStore({ pool: sessionPool, tableName: 'session', pruneSessionInterval: 900 });
